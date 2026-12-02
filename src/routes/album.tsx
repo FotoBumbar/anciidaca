@@ -141,10 +141,8 @@ function Albums({ onOpen }: { onOpen: (items: DriveItem[], index: number) => voi
       </form>
 
       <div className="mt-10 space-y-14">
-        {albums.map((a) => {
-          const items = a.id === 'decembarsko-iznenadjenje'
-            ? photos.filter((photo) => photo.date?.slice(5, 7) === '12')
-            : (a.photoIds.map((id) => byId.get(id)).filter(Boolean) as DriveItem[])
+        {albums.filter((album) => album.id !== 'decembarsko-iznenadjenje').map((a) => {
+          const items = a.photoIds.map((id) => byId.get(id)).filter(Boolean) as DriveItem[]
           return (
             <section key={a.id}>
               <div className="mb-5 flex flex-wrap items-center justify-between gap-3 border-b border-border/60 pb-3">
