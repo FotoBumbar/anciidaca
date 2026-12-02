@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { ChevronLeft, ChevronRight, Download, Share2, Trash2, X } from 'lucide-react'
 import { toast } from 'sonner'
 import { DriveImg } from './Photo'
-import { downloadUrl, formatDate, photoPersonality, specialDayFor, type DriveItem } from '@/data/photos'
+import { downloadUrl, formatDate, photoPersonality, specialDayFor, videoEmbedUrl, type DriveItem } from '@/data/photos'
 import { actions, shareLink, useStore } from '@/data/store'
 
 const timeFmt = (iso: string) =>
@@ -70,7 +70,11 @@ export function Lightbox({ items, index, onIndex, onClose, readOnly }: { items: 
 
       {/* the photo — never cropped */}
       <div className="relative flex min-h-[55vh] flex-1 items-center justify-center p-3 lg:p-8" onDoubleClick={burst}>
-        <DriveImg key={photo.id} id={photo.id} w={2000} eager className="rise-in max-h-[52vh] max-w-full rounded-md object-contain shadow-2xl lg:max-h-[88vh]" />
+        {photo.kind === 'video' ? (
+          <iframe key={photo.id} src={videoEmbedUrl(photo.id)} title={photo.name} allow="autoplay; encrypted-media" allowFullScreen className="h-[52vh] w-full max-w-4xl rounded-md bg-black shadow-2xl lg:h-[88vh]" />
+        ) : (
+          <DriveImg key={photo.id} id={photo.id} w={2000} eager className="rise-in max-h-[52vh] max-w-full rounded-md object-contain shadow-2xl lg:max-h-[88vh]" />
+        )}
         {hearts.map((h) => (
           <span key={h} className="animate-heartbeat pointer-events-none absolute text-8xl">
             ❤️
