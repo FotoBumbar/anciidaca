@@ -32,7 +32,6 @@ const seed: State = {
   comments: [],
   albums: [
     { id: 'omiljene', title: 'Naše omiljene', emoji: '💞', photoIds: [], createdAt: '2026-11-21T00:00:00.000Z' },
-    { id: 'decembarsko-iznenadjenje', title: 'Decembarsko iznenađenje', emoji: '🎁', photoIds: [], createdAt: '2026-12-02T00:00:00.000Z' },
   ],
   drafts: [...originalChapters.map((c, i) => ({ ...c, title: i ? chapters[i - 1].title : 'Uvodna stranica', author: 'David' as Author, updatedAt: '' })), ...nextChapters.map((c) => ({ id: c.id, title: c.title, emoji: c.emoji, stage: c.title, body: '', author: 'David' as Author, updatedAt: '' }))],
 }
@@ -56,7 +55,7 @@ async function refresh() {
   const remote = await readStory()
   if (pending.length || flushing) return
   state = { ...state, ...remote, ready: true, error: null,
-    albums: [...seed.albums.filter((defaultAlbum) => !remote.albums.some((album) => album.id === defaultAlbum.id)), ...remote.albums],
+    albums: [...seed.albums.filter((defaultAlbum) => !remote.albums.some((album) => album.id === defaultAlbum.id)), ...remote.albums.filter((album) => album.id !== 'decembarsko-iznenadjenje')],
     drafts: [...seed.drafts.map((d) => remote.drafts.find((r) => r.id === d.id) ?? d), ...remote.drafts.filter((d) => !seed.drafts.some((s) => s.id === d.id))],
   }
   emit()
