@@ -174,10 +174,11 @@ function HomeContent() {
       </section>
 
       {/* STATS */}
-      <section className="mx-auto mt-16 grid max-w-content grid-cols-2 gap-3 px-4 md:grid-cols-4">
+      <section className="mx-auto mt-16 grid max-w-content grid-cols-2 gap-3 px-4 md:grid-cols-5">
         {[
           ['📸', photos.length, 'fotografija'],
           ['🎬', videos.length, 'videa'],
+          ['💞', photos.length + videos.length, 'ukupno uspomena'],
           ['🗓️', stages.length, 'etapa'],
           ['📖', '15+', 'poglavlja'],
         ].map(([e, n, l]) => (

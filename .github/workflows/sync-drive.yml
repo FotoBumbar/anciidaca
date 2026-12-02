@@ -1,0 +1,37 @@
+name: Sync Google Drive memories
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '*/30 * * * *'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-drive-catalogue
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Synchronise public Drive folder
+        run: node scripts/sync-drive.mjs
+      - name: Commit catalogue when it changes
+        run: |
+          if git diff --quiet -- src/data/drive-photos.json; then
+            echo "Drive catalogue is already up to date."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add src/data/drive-photos.json
+          git commit -m "chore: sync Google Drive memories"
+          git push

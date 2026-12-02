@@ -33,7 +33,7 @@ function AlbumPage() {
         <p className="text-sm uppercase tracking-[0.3em] text-primary">📸 naš album</p>
         <h1 className="mt-2 font-display text-5xl font-black md:text-6xl">Svaka fotka ima svoju priču</h1>
         <p className="mx-auto mt-4 max-w-2xl text-muted-foreground">
-          {photos.length} fotografija i {videos.length} videa, svaka u svom pravom formatu. Klikni na fotku da joj dodaš uspomenu ili komentar, ili da je
+          {photos.length} fotografija, {videos.length} videa i {photos.length + videos.length} ukupno uspomena, svaka u svom pravom formatu. Klikni na fotku da joj dodaš uspomenu ili komentar, ili da je
           staviš u album. 💞
         </p>
         <div className="mt-5 flex flex-wrap justify-center gap-2 text-sm">
