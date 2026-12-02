@@ -1,6 +1,11 @@
 name: Sync Google Drive memories
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/sync-drive.mjs'
+      - '.github/workflows/sync-drive.yml'
   workflow_dispatch:
   schedule:
     - cron: '*/30 * * * *'
