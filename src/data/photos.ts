@@ -51,7 +51,7 @@ const stageTitles: Record<string, { title: string; emoji: string; line: string }
   '09': { title: 'Pred daljinu', emoji: '🚐', line: 'Svaki vikend, svaki kombi, svaki zagrljaj.' },
   '10': { title: 'Temišvar i daljina', emoji: '🌍', line: '150 kilometara nije kraj sveta.' },
   '11': { title: 'Jesen na daljinu', emoji: '🍂', line: 'Brojimo dane do sledećeg viđenja.' },
-  '12': { title: 'Prva zajednička zima', emoji: '❄️', line: 'Ćebe, čaj i mi.' },
+  '12': { title: 'Decembarsko iznenađenje', emoji: '🎁', line: 'Naše uspomene iz decembra, poređane po datumu.' },
 }
 
 export type Stage = { key: string; title: string; subtitle: string; emoji: string; line: string; items: DriveItem[] }
