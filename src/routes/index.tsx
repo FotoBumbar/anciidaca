@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react'
 import { Shell } from '@/components/Shell'
 import { DriveImg, PhotoRotator } from '@/components/Photo'
 import {
+  allItems,
   buildStages,
   photos,
   TOGETHER_SINCE,
@@ -178,7 +179,7 @@ function HomeContent() {
         {[
           ['📸', photos.length, 'fotografija'],
           ['🎬', videos.length, 'videa'],
-          ['💞', photos.length + videos.length, 'ukupno uspomena'],
+          ['💞', allItems.length, 'ukupno uspomena'],
           ['🗓️', stages.length, 'etapa'],
           ['📖', '15+', 'poglavlja'],
         ].map(([e, n, l]) => (

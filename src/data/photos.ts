@@ -56,8 +56,8 @@ const stageTitles: Record<string, { title: string; emoji: string; line: string }
 
 export type Stage = { key: string; title: string; subtitle: string; emoji: string; line: string; items: DriveItem[] }
 
-/** Photos grouped into stages by month (newest stages can be added just by syncing Drive). */
-export function buildStages(items: DriveItem[] = photos): Stage[] {
+/** Every photo and video is grouped into a dated stage; unknown dates go into the final undated stage. */
+export function buildStages(items: DriveItem[] = allItems): Stage[] {
   const groups = new Map<string, DriveItem[]>()
   for (const p of items) {
     const key = p.date ? p.date.slice(0, 7) : 'bez-datuma'
@@ -67,7 +67,7 @@ export function buildStages(items: DriveItem[] = photos): Stage[] {
     .sort(([a], [b]) => (a === 'bez-datuma' ? 1 : b === 'bez-datuma' ? -1 : a.localeCompare(b)))
     .map(([key, list]) => {
       if (key === 'bez-datuma') {
-        return { key, title: 'Uspomene bez datuma', subtitle: 'svaki trenutak', emoji: '✨', line: 'Neke slike nemaju datum, ali imaju nas.', items: list }
+        return { key, title: 'Uspomene bez datuma', subtitle: 'svaki trenutak', emoji: '✨', line: 'Fotografije i snimci bez prepoznatljivog datuma — ništa se ne gubi.', items: list }
       }
       const [y, m] = key.split('-')
       const t = stageTitles[m] ?? { title: MONTHS[+m - 1], emoji: '💞', line: 'Još jedan mesec naše priče.' }

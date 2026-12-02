@@ -6,7 +6,7 @@ import { AlbumEditor } from '@/components/AlbumEditor'
 import { PhotoCard } from '@/components/PhotoCard'
 import { Lightbox, copyShare } from '@/components/Lightbox'
 import { DriveImg } from '@/components/Photo'
-import { buildStages, DRIVE_FOLDER_URL, formatDate, photos, SYNCED_AT, videoEmbedUrl, videos, type DriveItem } from '@/data/photos'
+import { allItems, buildStages, DRIVE_FOLDER_URL, formatDate, photos, SYNCED_AT, videoEmbedUrl, videos, type DriveItem } from '@/data/photos'
 import { actions, useStore } from '@/data/store'
 
 export const Route = createFileRoute('/album')({
@@ -33,8 +33,7 @@ function AlbumPage() {
         <p className="text-sm uppercase tracking-[0.3em] text-primary">📸 naš album</p>
         <h1 className="mt-2 font-display text-5xl font-black md:text-6xl">Svaka fotka ima svoju priču</h1>
         <p className="mx-auto mt-4 max-w-2xl text-muted-foreground">
-          {photos.length} fotografija, {videos.length} videa i {photos.length + videos.length} ukupno uspomena, svaka u svom pravom formatu. Klikni na fotku da joj dodaš uspomenu ili komentar, ili da je
-          staviš u album. 💞
+          {photos.length} fotografija, {videos.length} videa i {allItems.length} ukupno uspomena. Sve se automatski raspoređuje po datumu u etape; sadržaj bez datuma ide na kraj. 💞
         </p>
         <div className="mt-5 flex flex-wrap justify-center gap-2 text-sm">
           <a href={DRIVE_FOLDER_URL} target="_blank" rel="noreferrer" className="rounded-full border border-border px-4 py-2 hover:border-primary">
@@ -83,11 +82,11 @@ function AlbumPage() {
                   <Share2 className="h-4 w-4" /> Podeli etapu
                 </button>
               </div>
-              <div className="mb-6"><AlbumEditor title={stageSettings[s.key]?.title ?? s.title} coverPhotoId={stageSettings[s.key]?.coverPhotoId} items={s.items} onSave={(title, cover) => actions.updateStage(s.key, title, cover)} /></div>
+              <div className="mb-6"><AlbumEditor title={stageSettings[s.key]?.title ?? s.title} coverPhotoId={stageSettings[s.key]?.coverPhotoId} items={s.items.filter((item) => item.kind === 'photo')} onSave={(title, cover) => actions.updateStage(s.key, title, cover)} /></div>
               {stageSettings[s.key]?.coverPhotoId && <DriveImg id={stageSettings[s.key].coverPhotoId!} alt="Naslovna fotografija etape" className="mb-6 max-h-96 w-full rounded-2xl bg-secondary object-contain" />}
               <div className="masonry">
                 {s.items.map((p, i) => (
-                  <PhotoCard key={p.id} photo={p} onOpen={() => openAt(s.items, i)} />
+                  <StageMediaCard key={p.id} item={p} onOpen={() => openAt(s.items, i)} />
                 ))}
               </div>
             </section>
@@ -180,6 +179,22 @@ function Albums({ onOpen }: { onOpen: (items: DriveItem[], index: number) => voi
         })}
       </div>
     </div>
+  )
+}
+
+function StageMediaCard({ item, onOpen }: { item: DriveItem; onOpen: () => void }) {
+  if (item.kind === 'photo') return <PhotoCard photo={item} onOpen={onOpen} />
+  return (
+    <button onClick={onOpen} className="group relative block w-full overflow-hidden rounded-sm border border-border bg-[#fffdfa] p-2 pb-3 text-left shadow-[0_10px_30px_rgba(125,83,78,0.10)]">
+      <span className="relative block">
+        <DriveImg id={item.id} w={600} alt={item.name} className="block h-auto min-h-36 w-full bg-black object-contain" />
+        <span className="absolute inset-0 flex items-center justify-center bg-black/25 text-5xl text-white transition group-hover:bg-black/10">▶</span>
+      </span>
+      <span className="mt-2 flex items-center justify-between gap-2 px-1 text-sm">
+        <span className="truncate font-hand text-lg">{item.date ? formatDate(item.date) : 'Snimak bez datuma'}</span>
+        <span>🎬</span>
+      </span>
+    </button>
   )
 }
 
